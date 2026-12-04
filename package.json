@@ -2,6 +2,8 @@
   "name": "intercambio-navideno",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
+  "author": "Ric Valadez (https://www.linkedin.com/in/ricardo-valadez)",
   "type": "module",
   "scripts": {
     "dev": "concurrently -n api,web -c red,green \"npm:dev:api\" \"npm:dev:web\"",

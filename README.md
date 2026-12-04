@@ -67,6 +67,10 @@ Otros comandos: `npm run build`, `npm run typecheck`.
 2. En **Settings → Environment Variables** agrega `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y `CRON_SECRET` (cualquier texto aleatorio largo).
 3. Deploy. El cron de limpieza de fotos se configura solo desde `vercel.json`.
 
+## Licencia
+
+[MIT](LICENSE): puedes usar, copiar, modificar y compartir este proyecto libremente, siempre que conserves el aviso de copyright.
+
 ---
 
 Hecho por **Ric Valadez** · [LinkedIn](https://www.linkedin.com/in/ricardo-valadez)
