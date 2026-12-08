@@ -117,6 +117,26 @@ export default route({
         break
       }
 
+      case 'setMaxPrice': {
+        if (group.finished_at) throw new HttpError(409, 'El intercambio ya finalizó')
+        const maxPrice = Number(body.maxPrice)
+        if (!Number.isFinite(maxPrice) || maxPrice <= 0 || maxPrice > 100_000) throw new HttpError(400, 'Monto máximo inválido')
+        // No dejar opciones ya registradas por encima del nuevo tope
+        const { data: top } = await db()
+          .from('gift_options')
+          .select('price')
+          .eq('group_id', group.id)
+          .order('price', { ascending: false })
+          .limit(1)
+          .then(check)
+        const highest = top?.[0] ? Number(top[0].price) : 0
+        if (maxPrice < highest) {
+          throw new HttpError(409, `Ya hay una opción de regalo de $${highest}. El monto máximo no puede ser menor que eso.`)
+        }
+        await db().from('groups').update({ max_price: maxPrice }).eq('id', group.id).then(check)
+        break
+      }
+
       case 'reset': {
         if (group.finished_at) throw new HttpError(409, 'El intercambio ya finalizó')
         await db().from('participants').update({ assigned_to_id: null, viewed_at: null, turn_order: null }).eq('group_id', group.id).then(check)

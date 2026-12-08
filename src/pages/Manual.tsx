@@ -88,7 +88,7 @@ export default function Manual() {
             <ul>
               <li><strong>Nombre</strong> del intercambio, por ejemplo "Intercambio Familia Valadez 2026".</li>
               <li><strong>Fecha</strong> del intercambio (por defecto, 24 de diciembre).</li>
-              <li><strong>Monto máximo por opción</strong> de regalo (por defecto, $500).</li>
+              <li><strong>Monto máximo por opción</strong> de regalo (sugerido $500; pon el que acuerde tu familia).</li>
               <li><strong>Mensaje</strong> opcional para todos: lugar, hora, código de vestimenta…</li>
             </ul>
           </Step>
@@ -120,6 +120,10 @@ export default function Manual() {
             </p>
           </Step>
           <Step n={6} icon={<Users size={20} />} title="Da seguimiento">
+            <p>
+              Desde el panel puedes cambiar el <strong>monto máximo</strong> mientras el intercambio no finalice. No se puede bajar por debajo de
+              una opción que alguien ya registró.
+            </p>
             <p>Junto a cada nombre verás:</p>
             <ul className="m-legend">
               <li><span className="pill"><Gift size={13} /> 2/3</span> cuántas opciones de regalo ha registrado.</li>
