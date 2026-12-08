@@ -84,6 +84,7 @@ export type AdminAction =
   | { action: 'finish' }
   | { action: 'uploadPhoto'; dataUrl: string }
   | { action: 'setEventDate'; eventDate: string | null }
+  | { action: 'setMaxPrice'; maxPrice: number }
   | ({ action: 'addParticipant' } & PersonName)
   | { action: 'removeParticipant'; participantId: string }
   | { action: 'setExclusions'; exclusions: { a: string; b: string }[] }

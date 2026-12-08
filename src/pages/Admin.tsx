@@ -20,6 +20,7 @@ export default function Admin() {
   const [busy, setBusy] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [dateDraft, setDateDraft] = useState<string | null>(null)
+  const [priceDraft, setPriceDraft] = useState<string | null>(null)
 
   useEffect(() => {
     api
@@ -107,6 +108,33 @@ export default function Admin() {
             )}
           </div>
         )}
+        {!finished && (
+          <form
+            className="row"
+            onSubmit={async (e) => {
+              e.preventDefault()
+              if (priceDraft !== null && (await run({ action: 'setMaxPrice', maxPrice: Number(priceDraft) }))) setPriceDraft(null)
+            }}
+          >
+            <label className="small" htmlFor="max-price"><strong>Monto máximo por opción:</strong></label>
+            <input
+              id="max-price"
+              className="price-inline"
+              type="number"
+              inputMode="decimal"
+              min="1"
+              max="100000"
+              step="0.01"
+              required
+              value={priceDraft ?? String(group.maxPrice)}
+              onChange={(e) => setPriceDraft(e.target.value)}
+            />
+            {priceDraft !== null && Number(priceDraft) !== group.maxPrice && (
+              <button className="btn small" disabled={busy}>Guardar monto</button>
+            )}
+          </form>
+        )}
+        {error && priceDraft !== null && <p className="error small">{error}</p>}
         <div className="notice">
           <span className="inline-icon"><KeyRound size={18} /> Guarda este enlace: es el único acceso al panel.</span>
           <CopyButton text={adminUrl(id, token)} label="Copiar enlace del panel" />
